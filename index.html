@@ -4,12 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TourniX Esports - Play. Compete. Win.</title>
+<title>TourniX — Play. Compete. Win.</title>
+
+<meta name="theme-color" content="#b50000">
+<meta name="description" content="TourniX - Premium esports tournament platform. Play, compete and win.">
+
+<!-- Premium Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ================================
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --bg:#050505;
+    --bg-soft:#090909;
+    --card:rgba(18,18,18,.82);
+
+    --red:#e00000;
+    --red-bright:#ff2020;
+    --red-dark:#780000;
+
+    --text:#ffffff;
+    --muted:#969696;
+
+    --border:rgba(255,255,255,.08);
+
+    --shadow-red:
+        0 0 30px rgba(224,0,0,.18),
+        0 0 80px rgba(224,0,0,.08);
+
+    --radius:22px;
+}
+
+/* =========================================================
    RESET
-================================ */
+========================================================= */
+
 *{
     margin:0;
     padding:0;
@@ -21,549 +56,1430 @@ html{
 }
 
 body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#080808;
-    color:#fff;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(180,0,0,.22), transparent 32%),
+        radial-gradient(circle at 10% 40%, rgba(100,0,0,.10), transparent 25%),
+        #050505;
+
+    color:var(--text);
+    font-family:"Inter",sans-serif;
     overflow-x:hidden;
 }
 
-/* ================================
-   VARIABLES
-================================ */
-:root{
-    --red:#e50914;
-    --dark-red:#8b0000;
-    --light-red:#ff3030;
-    --black:#080808;
-    --card:#111;
-    --gray:#aaa;
-}
-
-/* ================================
-   BACKGROUND
-================================ */
 body::before{
     content:"";
     position:fixed;
     inset:0;
-    background:
-        radial-gradient(circle at 20% 20%, rgba(229,9,20,.18), transparent 35%),
-        radial-gradient(circle at 80% 60%, rgba(255,30,30,.12), transparent 35%);
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+
+    background-size:70px 70px;
+
     pointer-events:none;
-    z-index:-1;
+    z-index:-2;
+
+    mask-image:linear-gradient(to bottom,black,transparent 75%);
 }
 
-/* ================================
+/* =========================================================
+   LOADER
+========================================================= */
+
+#loader{
+    position:fixed;
+    inset:0;
+
+    background:#050505;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    z-index:99999;
+
+    transition:.6s ease;
+}
+
+.loader-logo{
+    width:90px;
+    height:90px;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(0 0 20px rgba(255,0,0,.45));
+
+    animation:pulseLogo 1.5s infinite ease-in-out;
+}
+
+.loader-line{
+    width:130px;
+    height:2px;
+
+    background:#191919;
+
+    margin-top:25px;
+
+    overflow:hidden;
+}
+
+.loader-line span{
+    display:block;
+
+    width:45%;
+    height:100%;
+
+    background:linear-gradient(90deg,transparent,var(--red),transparent);
+
+    animation:loading 1.2s infinite;
+}
+
+@keyframes loading{
+    from{transform:translateX(-150%)}
+    to{transform:translateX(300%)}
+}
+
+@keyframes pulseLogo{
+    0%,100%{
+        transform:scale(1);
+        opacity:.8;
+    }
+
+    50%{
+        transform:scale(1.07);
+        opacity:1;
+    }
+}
+
+/* =========================================================
    NAVBAR
-================================ */
-nav{
+========================================================= */
+
+.navbar{
     position:fixed;
     top:0;
     left:0;
+
     width:100%;
-    height:75px;
+    height:78px;
+
     display:flex;
     align-items:center;
     justify-content:space-between;
+
     padding:0 7%;
-    background:rgba(8,8,8,.85);
-    backdrop-filter:blur(15px);
-    border-bottom:1px solid rgba(255,255,255,.08);
+
     z-index:1000;
+
+    transition:.35s ease;
 }
+
+.navbar.scrolled{
+    background:rgba(5,5,5,.88);
+
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
 
 .brand{
     display:flex;
     align-items:center;
-    gap:10px;
-    font-size:24px;
+
+    gap:12px;
+
+    text-decoration:none;
+    color:white;
+}
+
+.brand img{
+    width:46px;
+    height:46px;
+
+    object-fit:contain;
+
+    filter:drop-shadow(0 0 14px rgba(255,0,0,.25));
+}
+
+.brand-name{
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:30px;
     font-weight:900;
-    font-style:italic;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
 }
 
-.brand-icon{
-    width:38px;
-    height:38px;
-    border:2px solid var(--red);
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.brand-name span{
     color:var(--red);
 }
 
-.brand span{
-    color:var(--red);
-}
+/* =========================================================
+   NAV LINKS
+========================================================= */
 
 .nav-links{
     display:flex;
-    gap:30px;
+    align-items:center;
+    gap:34px;
+
     list-style:none;
 }
 
 .nav-links a{
+    color:#bdbdbd;
+
     text-decoration:none;
-    color:#ddd;
-    font-size:14px;
+
+    font-size:13px;
+    font-weight:600;
+
     transition:.3s;
 }
 
 .nav-links a:hover{
-    color:var(--red);
+    color:white;
 }
 
-.nav-download{
-    background:linear-gradient(135deg,var(--red),#ff3030);
-    color:#fff;
+/* =========================================================
+   DOWNLOAD BUTTON
+========================================================= */
+
+.download-nav,
+.primary-btn{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
     text-decoration:none;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff2020,
+            #c40000
+        );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 10px 30px rgba(200,0,0,.25),
+        inset 0 1px rgba(255,255,255,.15);
+
+    transition:.3s ease;
+}
+
+.download-nav{
     padding:12px 20px;
-    border-radius:8px;
-    font-size:13px;
-    font-weight:bold;
-    box-shadow:0 0 20px rgba(229,9,20,.3);
-    transition:.3s;
+
+    border-radius:9px;
+
+    font-size:12px;
+    font-weight:800;
 }
 
-.nav-download:hover{
-    transform:translateY(-2px);
-    box-shadow:0 0 30px rgba(229,9,20,.6);
+.download-nav:hover,
+.primary-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 45px rgba(220,0,0,.38),
+        inset 0 1px rgba(255,255,255,.2);
 }
 
-/* ================================
+/* =========================================================
    HERO
-================================ */
+========================================================= */
+
 .hero{
     min-height:100vh;
+
+    position:relative;
+
     display:flex;
     align-items:center;
     justify-content:center;
+
     text-align:center;
-    padding:120px 20px 70px;
+
+    padding:
+        140px
+        20px
+        100px;
+
+    overflow:hidden;
+}
+
+/* red cinematic glow */
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:850px;
+    height:850px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(220,0,0,.20),
+            rgba(120,0,0,.08) 35%,
+            transparent 70%
+        );
+
+    top:-280px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    filter:blur(15px);
+
+    pointer-events:none;
+}
+
+/* lines */
+
+.hero-lines{
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,0,0,.08);
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+.hero-lines::before,
+.hero-lines::after{
+    content:"";
+
+    position:absolute;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,0,0,.05);
+
+    inset:80px;
+}
+
+.hero-lines::after{
+    inset:160px;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+    position:relative;
+
+    z-index:2;
+
+    max-width:1050px;
+}
+
+/* Badge */
+
+.eyebrow{
+    display:inline-flex;
+
+    align-items:center;
+    gap:9px;
+
+    padding:9px 17px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.035);
+
+    border:1px solid rgba(255,255,255,.09);
+
+    color:#d8d8d8;
+
+    font-size:11px;
+    font-weight:700;
+
+    letter-spacing:1.6px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--red-bright);
+
+    box-shadow:0 0 12px var(--red-bright);
+}
+
+/* MAIN LOGO */
+
+.hero-logo-wrap{
+    width:185px;
+    height:185px;
+
+    margin:
+        25px
+        auto
+        25px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
     position:relative;
 }
 
-.hero-content{
-    max-width:950px;
-    position:relative;
-    z-index:2;
+.hero-logo-wrap::before{
+    content:"";
+
+    position:absolute;
+
+    inset:-18px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,0,0,.13);
+
+    box-shadow:
+        0 0 60px rgba(220,0,0,.20);
+}
+
+.hero-logo-wrap::after{
+    content:"";
+
+    position:absolute;
+
+    inset:-40px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,0,0,.05);
 }
 
 .hero-logo{
     width:150px;
     height:150px;
-    margin:0 auto 30px;
-    border-radius:30px;
-    background:linear-gradient(135deg,#e52b35,#a9000a);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:70px;
-    box-shadow:
-        0 0 30px rgba(229,9,20,.4),
-        0 0 80px rgba(229,9,20,.2);
-    animation:float 3s ease-in-out infinite;
+
+    object-fit:contain;
+
+    position:relative;
+
+    z-index:2;
+
+    filter:
+        drop-shadow(0 0 22px rgba(255,0,0,.40));
+
+    animation:heroFloat 4s ease-in-out infinite;
 }
 
-@keyframes float{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-12px)}
+@keyframes heroFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
 }
 
-.badge{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:9px 18px;
-    border:1px solid rgba(229,9,20,.5);
-    border-radius:30px;
-    background:rgba(229,9,20,.08);
-    color:#ff5555;
-    font-size:13px;
-    margin-bottom:22px;
-}
-
-.dot{
-    width:8px;
-    height:8px;
-    background:#ff3030;
-    border-radius:50%;
-    box-shadow:0 0 12px #ff3030;
-}
+/* HERO TITLE */
 
 .hero h1{
-    font-size:clamp(50px,9vw,110px);
-    line-height:.95;
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:clamp(68px,10vw,145px);
+
     font-weight:900;
-    letter-spacing:-4px;
+
+    line-height:.78;
+
+    letter-spacing:-2px;
+
     text-transform:uppercase;
+
+    margin-top:15px;
 }
 
 .hero h1 .red{
-    color:var(--red);
-    text-shadow:0 0 30px rgba(229,9,20,.5);
+    color:transparent;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff3c3c,
+            #c40000
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    text-shadow:
+        0 10px 40px rgba(220,0,0,.25);
 }
 
-.hero p{
-    max-width:650px;
-    margin:28px auto;
-    color:#aaa;
-    line-height:1.7;
-    font-size:17px;
+/* Description */
+
+.hero-description{
+    max-width:680px;
+
+    margin:
+        32px
+        auto
+        0;
+
+    color:#8e8e8e;
+
+    font-size:15px;
+
+    line-height:1.8;
 }
+
+/* Buttons */
 
 .hero-buttons{
     display:flex;
+
     justify-content:center;
-    gap:15px;
+
+    gap:14px;
+
+    margin-top:34px;
+
     flex-wrap:wrap;
-    margin-top:30px;
 }
 
-.download-btn{
-    background:linear-gradient(135deg,#e50914,#ff3030);
-    color:#fff;
+.primary-btn{
+    min-width:205px;
+
+    padding:17px 26px;
+
+    border-radius:11px;
+
+    font-size:13px;
+    font-weight:800;
+}
+
+.secondary-btn{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    min-width:185px;
+
+    padding:17px 26px;
+
+    border-radius:11px;
+
+    color:#e8e8e8;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    background:rgba(255,255,255,.025);
+
     text-decoration:none;
-    padding:17px 32px;
-    border-radius:10px;
-    font-weight:bold;
-    transition:.3s;
-    box-shadow:0 10px 30px rgba(229,9,20,.3);
-}
 
-.download-btn:hover{
-    transform:translateY(-4px);
-    box-shadow:0 15px 40px rgba(229,9,20,.6);
-}
+    font-size:13px;
+    font-weight:700;
 
-.learn-btn{
-    border:1px solid #333;
-    color:#fff;
-    text-decoration:none;
-    padding:17px 32px;
-    border-radius:10px;
-    font-weight:bold;
     transition:.3s;
 }
 
-.learn-btn:hover{
-    border-color:var(--red);
-    background:rgba(229,9,20,.08);
+.secondary-btn:hover{
+    border-color:rgba(255,0,0,.45);
+
+    background:rgba(255,0,0,.05);
+
+    transform:translateY(-3px);
 }
 
-/* ================================
+/* scroll */
+
+.scroll-text{
+    margin-top:55px;
+
+    color:#555;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+/* =========================================================
    STATS
-================================ */
+========================================================= */
+
+.stats-wrap{
+    width:min(1120px,90%);
+
+    margin:
+        -30px
+        auto
+        100px;
+
+    position:relative;
+
+    z-index:5;
+}
+
 .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    max-width:1100px;
-    margin:-20px auto 100px;
-    padding:0 20px;
-    gap:15px;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,25,25,.9),
+            rgba(9,9,9,.9)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(15px);
 }
 
 .stat{
-    background:linear-gradient(145deg,#151515,#0c0c0c);
-    border:1px solid rgba(255,255,255,.07);
-    padding:28px;
-    border-radius:15px;
+    padding:32px 20px;
+
     text-align:center;
+
+    border-right:1px solid rgba(255,255,255,.07);
 }
 
-.stat h2{
+.stat:last-child{
+    border-right:none;
+}
+
+.stat-number{
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:38px;
+
+    font-weight:800;
+
+    color:white;
+}
+
+.stat-number span{
     color:var(--red);
-    font-size:30px;
-    margin-bottom:8px;
 }
 
-.stat p{
+.stat-label{
+    margin-top:5px;
+
+    font-size:10px;
+
+    letter-spacing:1.5px;
+
     color:#777;
-    font-size:13px;
+
+    font-weight:700;
 }
 
-/* ================================
-   SECTIONS
-================================ */
+/* =========================================================
+   GENERAL SECTION
+========================================================= */
+
 section{
-    padding:100px 7%;
+    padding:
+        110px
+        7%;
 }
 
-.section-title{
+.section-head{
     text-align:center;
-    margin-bottom:55px;
+
+    max-width:700px;
+
+    margin:
+        0
+        auto
+        55px;
 }
 
-.section-title span{
-    color:var(--red);
-    font-size:13px;
-    font-weight:bold;
-    letter-spacing:2px;
+.section-tag{
+    color:var(--red-bright);
+
+    font-size:11px;
+
+    letter-spacing:2.5px;
+
+    font-weight:800;
 }
 
-.section-title h2{
-    font-size:45px;
-    margin-top:12px;
+.section-head h2{
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:clamp(42px,5vw,68px);
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    margin-top:8px;
+
+    line-height:.95;
 }
 
-.section-title p{
-    color:#888;
-    max-width:600px;
-    margin:18px auto 0;
-    line-height:1.6;
+.section-head p{
+    color:#858585;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    margin-top:18px;
 }
 
-/* ================================
-   TOURNAMENTS
-================================ */
-.tournament-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    max-width:1250px;
-    margin:auto;
-}
+/* =========================================================
+   TOURNAMENT CARDS
+========================================================= */
 
-.tournament-card{
-    background:linear-gradient(145deg,#151515,#0c0c0c);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:18px;
-    overflow:hidden;
-    transition:.4s;
-}
-
-.tournament-card:hover{
-    transform:translateY(-8px);
-    border-color:rgba(229,9,20,.7);
-    box-shadow:0 20px 50px rgba(229,9,20,.12);
-}
-
-.card-top{
-    height:120px;
+.tournament-section{
     background:
-        linear-gradient(135deg,rgba(229,9,20,.9),rgba(90,0,0,.9));
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(100,0,0,.035),
+            transparent
+        );
+}
+
+.tournament-grid{
+    max-width:1180px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.match-card{
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:420px;
+
+    padding:28px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            150deg,
+            rgba(28,28,28,.96),
+            rgba(9,9,9,.98)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.45s ease;
+}
+
+.match-card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--red),
+            transparent
+        );
+
+    opacity:.7;
+}
+
+.match-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    border-radius:50%;
+
+    background:rgba(180,0,0,.09);
+
+    filter:blur(50px);
+
+    right:-120px;
+    top:-100px;
+}
+
+.match-card:hover{
+    transform:translateY(-10px);
+
+    border-color:rgba(255,0,0,.35);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        0 0 45px rgba(180,0,0,.08);
+}
+
+.match-top{
+    position:relative;
+
+    z-index:2;
+
     display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.match-status{
+    padding:7px 10px;
+
+    border-radius:6px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    border:1px solid rgba(255,0,0,.25);
+
+    color:#ff5555;
+
+    background:rgba(255,0,0,.07);
+}
+
+.match-mode{
+    color:#666;
+
+    font-size:10px;
+
+    letter-spacing:1px;
+}
+
+.match-visual{
+    position:relative;
+
+    z-index:2;
+
+    height:180px;
+
+    display:flex;
+
     align-items:center;
     justify-content:center;
-    font-size:50px;
 }
 
-.card-content{
-    padding:22px;
-}
+.match-visual .visual-ring{
+    width:115px;
+    height:115px;
 
-.card-content h3{
-    margin-bottom:10px;
-    font-size:20px;
-}
+    border-radius:50%;
 
-.card-content p{
-    color:#888;
-    font-size:13px;
-    line-height:1.6;
-    margin-bottom:20px;
-}
+    border:1px solid rgba(255,0,0,.25);
 
-.card-footer{
     display:flex;
-    justify-content:space-between;
+
     align-items:center;
-    color:#aaa;
-    font-size:12px;
+    justify-content:center;
+
+    position:relative;
 }
 
-.free{
-    color:#ff4d4d;
-    font-weight:bold;
-}
+.visual-ring::before{
+    content:"";
 
-/* ================================
-   FEATURES
-================================ */
-.features-grid{
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
+    position:absolute;
 
-.feature{
-    padding:30px;
-    border-radius:16px;
-    background:#101010;
+    inset:12px;
+
+    border-radius:50%;
+
     border:1px solid rgba(255,255,255,.07);
-    transition:.3s;
 }
 
-.feature:hover{
-    border-color:rgba(229,9,20,.6);
+.visual-symbol{
+    width:58px;
+    height:58px;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,0,0,.3);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,0,0,.20),
+            rgba(50,0,0,.3)
+        );
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:25px;
+
+    font-weight:900;
+
+    color:#ff4a4a;
+
+    box-shadow:0 0 30px rgba(220,0,0,.15);
+}
+
+.match-card h3{
+    position:relative;
+
+    z-index:2;
+
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:34px;
+
+    text-transform:uppercase;
+
+    margin-bottom:10px;
+}
+
+.match-card p{
+    position:relative;
+
+    z-index:2;
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+.match-details{
+    position:absolute;
+
+    bottom:26px;
+
+    left:28px;
+    right:28px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    border-top:1px solid rgba(255,255,255,.07);
+
+    padding-top:18px;
+}
+
+.detail-label{
+    display:block;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    color:#555;
+
+    margin-bottom:5px;
+}
+
+.detail-value{
+    font-size:13px;
+
+    font-weight:700;
+}
+
+.prize{
+    color:#ff4141;
+}
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.features-grid{
+    max-width:1120px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+}
+
+.feature-card{
+    padding:28px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22,22,22,.9),
+            rgba(10,10,10,.9)
+        );
+
+    border:1px solid rgba(255,255,255,.07);
+
+    transition:.35s ease;
+}
+
+.feature-card:hover{
+    border-color:rgba(255,0,0,.3);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35,15,15,.95),
+            rgba(12,8,8,.95)
+        );
+
     transform:translateY(-5px);
 }
 
 .feature-icon{
-    width:55px;
-    height:55px;
-    border-radius:14px;
-    background:rgba(229,9,20,.12);
+    width:52px;
+    height:52px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,0,0,.2);
+
+    background:rgba(255,0,0,.07);
+
     display:flex;
+
     align-items:center;
     justify-content:center;
-    font-size:25px;
-    margin-bottom:20px;
+
+    margin-bottom:22px;
 }
 
-.feature h3{
-    margin-bottom:12px;
+.feature-icon svg{
+    width:23px;
+    height:23px;
+
+    stroke:#ff3b3b;
 }
 
-.feature p{
-    color:#888;
-    font-size:14px;
+.feature-card h3{
+    font-size:16px;
+
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    color:#777;
+
+    font-size:13px;
+
     line-height:1.7;
 }
 
-/* ================================
+/* =========================================================
    CTA
-================================ */
-.cta{
-    padding:80px 7%;
+========================================================= */
+
+.cta-section{
+    padding-top:30px;
+    padding-bottom:100px;
 }
 
 .cta-box{
-    max-width:1100px;
+    max-width:1120px;
+
     margin:auto;
-    padding:70px 30px;
+
+    min-height:400px;
+
+    border-radius:28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
     text-align:center;
-    border-radius:25px;
+
+    padding:60px 20px;
+
     background:
-        radial-gradient(circle at center,rgba(229,9,20,.35),transparent 60%),
-        linear-gradient(135deg,#180303,#090909);
-    border:1px solid rgba(229,9,20,.3);
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(210,0,0,.32),
+            rgba(80,0,0,.12) 35%,
+            rgba(8,8,8,.95) 75%
+        );
+
+    border:1px solid rgba(255,0,0,.18);
+
+    box-shadow:
+        inset 0 0 100px rgba(255,0,0,.04),
+        0 30px 80px rgba(0,0,0,.35);
+}
+
+.cta-box::before{
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,0,0,.08);
+}
+
+.cta-logo{
+    width:90px;
+
+    margin-bottom:22px;
+
+    filter:drop-shadow(0 0 20px rgba(255,0,0,.4));
 }
 
 .cta-box h2{
-    font-size:clamp(35px,5vw,65px);
-    margin-bottom:18px;
+    position:relative;
+
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:clamp(48px,7vw,85px);
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    line-height:.9;
+}
+
+.cta-box h2 span{
+    color:var(--red);
 }
 
 .cta-box p{
-    color:#aaa;
-    max-width:600px;
-    margin:0 auto 30px;
+    position:relative;
+
+    max-width:560px;
+
+    margin:20px auto 28px;
+
+    color:#888;
+
+    font-size:14px;
+
+    line-height:1.7;
 }
 
-/* ================================
+/* =========================================================
    FAQ
-================================ */
-.faq{
+========================================================= */
+
+.faq-wrap{
     max-width:850px;
+
     margin:auto;
 }
 
 .faq-item{
-    background:#101010;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:12px;
-    margin-bottom:14px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,20,20,.9),
+            rgba(9,9,9,.9)
+        );
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:14px;
+
+    margin-bottom:12px;
+
     overflow:hidden;
 }
 
 .faq-question{
-    padding:20px;
-    cursor:pointer;
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
     display:flex;
+
+    align-items:center;
     justify-content:space-between;
-    font-weight:bold;
+
+    padding:21px 22px;
+
+    text-align:left;
+
+    font-family:"Inter",sans-serif;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.faq-plus{
+    color:var(--red);
+
+    font-size:22px;
+
+    transition:.3s;
 }
 
 .faq-answer{
-    display:none;
-    padding:0 20px 20px;
-    color:#888;
-    line-height:1.6;
-    font-size:14px;
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:.35s ease;
+}
+
+.faq-answer p{
+    padding:
+        0
+        22px
+        22px;
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.7;
 }
 
 .faq-item.active .faq-answer{
-    display:block;
+    max-height:150px;
 }
 
-/* ================================
+.faq-item.active .faq-plus{
+    transform:rotate(45deg);
+}
+
+/* =========================================================
    FOOTER
-================================ */
-footer{
-    padding:35px 7%;
+========================================================= */
+
+.footer{
     border-top:1px solid rgba(255,255,255,.07);
-    text-align:center;
-    color:#666;
-    font-size:13px;
+
+    padding:
+        45px
+        7%;
 }
 
-footer strong{
+.footer-inner{
+    max-width:1150px;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.footer-brand{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.footer-brand img{
+    width:38px;
+    height:38px;
+
+    object-fit:contain;
+}
+
+.footer-brand strong{
+    font-family:"Barlow Condensed",sans-serif;
+
+    font-size:24px;
+}
+
+.footer-brand strong span{
     color:var(--red);
 }
 
-/* ================================
-   RESPONSIVE
-================================ */
-@media(max-width:900px){
+.footer-copy{
+    color:#555;
+
+    font-size:11px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:950px){
 
     .nav-links{
         display:none;
+    }
+
+    .tournament-grid{
+        grid-template-columns:1fr;
+        max-width:500px;
+    }
+
+    .features-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:0 20px;
+        height:70px;
+    }
+
+    .brand img{
+        width:40px;
+        height:40px;
+    }
+
+    .brand-name{
+        font-size:25px;
+    }
+
+    .download-nav{
+        padding:10px 13px;
+        font-size:10px;
+    }
+
+    .hero{
+        padding-top:115px;
+    }
+
+    .hero-logo-wrap{
+        width:155px;
+        height:155px;
+    }
+
+    .hero-logo{
+        width:125px;
+        height:125px;
     }
 
     .stats{
         grid-template-columns:repeat(2,1fr);
     }
 
-    .tournament-grid{
-        grid-template-columns:repeat(2,1fr);
+    .stat:nth-child(2){
+        border-right:none;
     }
 
-    .features-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-@media(max-width:550px){
-
-    nav{
-        padding:0 20px;
+    .stat:nth-child(-n+2){
+        border-bottom:1px solid rgba(255,255,255,.07);
     }
 
-    .brand{
-        font-size:20px;
-    }
-
-    .nav-download{
-        padding:10px 14px;
-        font-size:11px;
-    }
-
-    .hero-logo{
-        width:120px;
-        height:120px;
-        font-size:55px;
-    }
-
-    .hero h1{
-        letter-spacing:-2px;
-    }
-
-    .stats,
-    .tournament-grid,
     .features-grid{
         grid-template-columns:1fr;
     }
 
     section{
-        padding:75px 20px;
+        padding:85px 20px;
     }
 
-    .section-title h2{
-        font-size:34px;
+    .footer-inner{
+        flex-direction:column;
+        text-align:center;
     }
+
+}
+
+@media(max-width:420px){
+
+    .download-nav{
+        padding:9px 10px;
+        font-size:9px;
+    }
+
+    .brand-name{
+        font-size:22px;
+    }
+
+    .hero h1{
+        font-size:62px;
+    }
+
+    .primary-btn,
+    .secondary-btn{
+        width:100%;
+    }
+
 }
 
 </style>
@@ -571,44 +1487,91 @@ footer strong{
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
+<!-- =====================================================
+     LOADER
+===================================================== -->
 
-<nav>
+<div id="loader">
 
-    <div class="brand">
-        <div class="brand-icon">🏆</div>
-        Tourni<span>X</span>
+    <img
+        src="https://i.postimg.cc/yWqRvydL/Chat-GPT-Image-Aug-31-2026-08-50-41-AM.png"
+        class="loader-logo"
+        alt="TourniX Logo"
+    >
+
+    <div class="loader-line">
+        <span></span>
     </div>
 
+</div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar" id="navbar">
+
+    <a href="#home" class="brand">
+
+        <img
+            src="https://i.postimg.cc/yWqRvydL/Chat-GPT-Image-Aug-31-2026-08-50-41-AM.png"
+            alt="TourniX"
+        >
+
+        <div class="brand-name">
+            Tourni<span>X</span>
+        </div>
+
+    </a>
+
+
     <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#tournaments">Matches</a></li>
-        <li><a href="#features">Features</a></li>
+
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#matches">MATCHES</a></li>
+        <li><a href="#features">FEATURES</a></li>
         <li><a href="#faq">FAQ</a></li>
+
     </ul>
 
-    <!-- APK LINK HERE -->
-    <a href="#" class="nav-download">
-        ⬇ DOWNLOAD APK
+
+    <a
+        href="https://github.com/sahid654399-spec/TourniX/releases/download/v1.0/TourniX.Esports.apk"
+        class="download-nav"
+    >
+        DOWNLOAD APK
     </a>
 
 </nav>
 
 
-<!-- ================= HERO ================= -->
+<!-- =====================================================
+     HERO
+===================================================== -->
 
 <section class="hero" id="home">
 
+    <div class="hero-lines"></div>
+
     <div class="hero-content">
 
-        <div class="hero-logo">
-            🏆
-        </div>
-
-        <div class="badge">
-            <div class="dot"></div>
+        <div class="eyebrow">
+            <span class="live-dot"></span>
             INDIA'S GAMING PLATFORM
         </div>
+
+
+        <div class="hero-logo-wrap">
+
+            <img
+                class="hero-logo"
+                src="https://i.postimg.cc/yWqRvydL/Chat-GPT-Image-Aug-31-2026-08-50-41-AM.png"
+                alt="TourniX Esports"
+            >
+
+        </div>
+
 
         <h1>
             PLAY.<br>
@@ -616,23 +1579,43 @@ footer strong{
             WIN.
         </h1>
 
-        <p>
-            Join exciting tournaments, compete with players,
-            showcase your skills and become a champion with
-            <strong>TourniX</strong>.
+
+        <p class="hero-description">
+
+            TourniX is built for competitive gamers.
+            Enter tournaments, challenge skilled players,
+            dominate the leaderboard and experience esports
+            on a whole new level.
+
         </p>
+
 
         <div class="hero-buttons">
 
-            <!-- APK DOWNLOAD LINK -->
-            <a href="#" class="download-btn">
-                ⬇ DOWNLOAD TOURnIX APK
+            <a
+                href="https://github.com/sahid654399-spec/TourniX/releases/download/v1.0/TourniX.Esports.apk"
+                class="primary-btn"
+            >
+
+                DOWNLOAD APK
+
+                <span>↓</span>
+
             </a>
 
-            <a href="#tournaments" class="learn-btn">
-                EXPLORE MATCHES →
+
+            <a
+                href="#matches"
+                class="secondary-btn"
+            >
+                EXPLORE MATCHES
             </a>
 
+        </div>
+
+
+        <div class="scroll-text">
+            Scroll to explore
         </div>
 
     </div>
@@ -640,287 +1623,801 @@ footer strong{
 </section>
 
 
-<!-- ================= STATS ================= -->
+<!-- =====================================================
+     STATS
+===================================================== -->
 
-<div class="stats">
+<div class="stats-wrap">
 
-    <div class="stat">
-        <h2>10K+</h2>
-        <p>Players</p>
-    </div>
+    <div class="stats">
 
-    <div class="stat">
-        <h2>500+</h2>
-        <p>Tournaments</p>
-    </div>
+        <div class="stat">
 
-    <div class="stat">
-        <h2>₹1L+</h2>
-        <p>Prize Pool</p>
-    </div>
+            <div class="stat-number">
+                10<span>K+</span>
+            </div>
 
-    <div class="stat">
-        <h2>24/7</h2>
-        <p>Gaming Action</p>
+            <div class="stat-label">
+                PLAYERS
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                500<span>+</span>
+            </div>
+
+            <div class="stat-label">
+                TOURNAMENTS
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                ₹1<span>L+</span>
+            </div>
+
+            <div class="stat-label">
+                REWARDS
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                24<span>/7</span>
+            </div>
+
+            <div class="stat-label">
+                GAMING ACTION
+            </div>
+
+        </div>
+
     </div>
 
 </div>
 
 
-<!-- ================= TOURNAMENTS ================= -->
+<!-- =====================================================
+     MATCHES
+===================================================== -->
 
-<section id="tournaments">
+<section class="tournament-section" id="matches">
 
-    <div class="section-title">
-        <span>🔥 GAME ON</span>
-        <h2>CHOOSE YOUR MATCH</h2>
+    <div class="section-head">
+
+        <div class="section-tag">
+            COMPETE & WIN
+        </div>
+
+        <h2>
+            Choose Your Battle
+        </h2>
+
         <p>
-            Play different match modes and prove your skills.
+            Enter competitive matches, test your skills and
+            fight your way to the top.
         </p>
+
     </div>
+
 
     <div class="tournament-grid">
 
-        <div class="tournament-card">
 
-            <div class="card-top">🎯</div>
+        <!-- SOLO -->
 
-            <div class="card-content">
-                <h3>SOLO MATCH</h3>
-                <p>Fight alone and prove that you are the ultimate champion.</p>
+        <div class="match-card">
 
-                <div class="card-footer">
-                    <span>👤 Solo</span>
-                    <span class="free">FREE</span>
+            <div class="match-top">
+
+                <span class="match-status">
+                    LIVE
+                </span>
+
+                <span class="match-mode">
+                    SOLO
+                </span>
+
+            </div>
+
+
+            <div class="match-visual">
+
+                <div class="visual-ring">
+
+                    <div class="visual-symbol">
+                        S
+                    </div>
+
                 </div>
+
+            </div>
+
+
+            <h3>
+                Solo Battle
+            </h3>
+
+            <p>
+                Enter alone, trust your skills and fight
+                your way to the top of the competition.
+            </p>
+
+
+            <div class="match-details">
+
+                <div>
+
+                    <span class="detail-label">
+                        ENTRY
+                    </span>
+
+                    <span class="detail-value">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="detail-label">
+                        MODE
+                    </span>
+
+                    <span class="detail-value prize">
+                        SOLO
+                    </span>
+
+                </div>
+
             </div>
 
         </div>
 
 
-        <div class="tournament-card">
+        <!-- SQUAD -->
 
-            <div class="card-top">👥</div>
+        <div class="match-card">
 
-            <div class="card-content">
-                <h3>DUO MATCH</h3>
-                <p>Team up with your partner and dominate the battlefield.</p>
+            <div class="match-top">
 
-                <div class="card-footer">
-                    <span>👥 Duo</span>
-                    <span class="free">FREE</span>
+                <span class="match-status">
+                    OPEN
+                </span>
+
+                <span class="match-mode">
+                    TEAM
+                </span>
+
+            </div>
+
+
+            <div class="match-visual">
+
+                <div class="visual-ring">
+
+                    <div class="visual-symbol">
+                        D
+                    </div>
+
                 </div>
+
+            </div>
+
+
+            <h3>
+                Duo Battle
+            </h3>
+
+            <p>
+                Team up with your partner and take on
+                the competition together.
+            </p>
+
+
+            <div class="match-details">
+
+                <div>
+
+                    <span class="detail-label">
+                        ENTRY
+                    </span>
+
+                    <span class="detail-value">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="detail-label">
+                        MODE
+                    </span>
+
+                    <span class="detail-value prize">
+                        DUO
+                    </span>
+
+                </div>
+
             </div>
 
         </div>
 
 
-        <div class="tournament-card">
+        <!-- CHAMPIONSHIP -->
 
-            <div class="card-top">⚔️</div>
+        <div class="match-card">
 
-            <div class="card-content">
-                <h3>SQUAD MATCH</h3>
-                <p>Create your squad and fight together for victory.</p>
+            <div class="match-top">
 
-                <div class="card-footer">
-                    <span>👥 Squad</span>
-                    <span class="free">FREE</span>
+                <span class="match-status">
+                    UPCOMING
+                </span>
+
+                <span class="match-mode">
+                    PRO
+                </span>
+
+            </div>
+
+
+            <div class="match-visual">
+
+                <div class="visual-ring">
+
+                    <div class="visual-symbol">
+                        X
+                    </div>
+
                 </div>
+
+            </div>
+
+
+            <h3>
+                Championship
+            </h3>
+
+            <p>
+                The ultimate TourniX experience for players
+                ready to compete at the highest level.
+            </p>
+
+
+            <div class="match-details">
+
+                <div>
+
+                    <span class="detail-label">
+                        ENTRY
+                    </span>
+
+                    <span class="detail-value">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="detail-label">
+                        MODE
+                    </span>
+
+                    <span class="detail-value prize">
+                        PRO
+                    </span>
+
+                </div>
+
             </div>
 
         </div>
 
-
-        <div class="tournament-card">
-
-            <div class="card-top">🔥</div>
-
-            <div class="card-content">
-                <h3>FREE MATCH</h3>
-                <p>Join exciting free matches and enjoy competitive gaming.</p>
-
-                <div class="card-footer">
-                    <span>🎮 Open</span>
-                    <span class="free">FREE</span>
-                </div>
-            </div>
-
-        </div>
 
     </div>
 
 </section>
 
 
-<!-- ================= FEATURES ================= -->
+<!-- =====================================================
+     FEATURES
+===================================================== -->
 
 <section id="features">
 
-    <div class="section-title">
-        <span>WHY TOURNIX?</span>
-        <h2>BUILT FOR GAMERS</h2>
+    <div class="section-head">
+
+        <div class="section-tag">
+            WHY TOURNIX?
+        </div>
+
+        <h2>
+            Built For Gamers
+        </h2>
+
         <p>
-            Everything you need for a better tournament experience.
+            Everything you need for a smooth and competitive
+            esports experience.
         </p>
+
     </div>
+
 
     <div class="features-grid">
 
-        <div class="feature">
-            <div class="feature-icon">⚡</div>
-            <h3>Fast Joining</h3>
-            <p>Join tournaments quickly and never miss the action.</p>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <h3>Fast Match Joining</h3>
+
+            <p>
+                Find available matches quickly and join
+                the action without unnecessary delays.
+            </p>
+
         </div>
 
-        <div class="feature">
-            <div class="feature-icon">🏆</div>
-            <h3>Exciting Matches</h3>
-            <p>Compete in thrilling matches and become a champion.</p>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M12 3v18M3 12h18"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <h3>Competitive Matches</h3>
+
+            <p>
+                Play exciting tournaments designed for
+                players who love competition.
+            </p>
+
         </div>
 
-        <div class="feature">
-            <div class="feature-icon">🛡️</div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7l7-4z"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
             <h3>Fair Play</h3>
-            <p>A competitive environment designed for real gamers.</p>
+
+            <p>
+                Competitive gaming focused on providing
+                a better experience for every player.
+            </p>
+
         </div>
 
-        <div class="feature">
-            <div class="feature-icon">📱</div>
-            <h3>Mobile Friendly</h3>
-            <p>Enjoy a smooth experience directly from your mobile device.</p>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <rect
+                        x="6"
+                        y="2"
+                        width="12"
+                        height="20"
+                        rx="2"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <h3>Mobile Optimized</h3>
+
+            <p>
+                A clean and smooth gaming experience
+                designed perfectly for mobile devices.
+            </p>
+
         </div>
 
-        <div class="feature">
-            <div class="feature-icon">📊</div>
-            <h3>Leaderboard</h3>
-            <p>Track your performance and climb the rankings.</p>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M4 19V9m5 10V5m6 14v-7m5 7V3"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <h3>Leaderboards</h3>
+
+            <p>
+                Track your performance and see where
+                you stand among other competitors.
+            </p>
+
         </div>
 
-        <div class="feature">
-            <div class="feature-icon">🎮</div>
-            <h3>More Gaming</h3>
-            <p>More tournaments, more competition and more fun.</p>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M8 12h8M12 8v8"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <h3>More Gaming Action</h3>
+
+            <p>
+                More matches, more competition and
+                more opportunities to prove yourself.
+            </p>
+
         </div>
+
 
     </div>
 
 </section>
 
 
-<!-- ================= DOWNLOAD CTA ================= -->
+<!-- =====================================================
+     CTA
+===================================================== -->
 
-<div class="cta">
+<section class="cta-section">
 
     <div class="cta-box">
 
-        <h2>READY TO <span style="color:#e50914">PLAY?</span></h2>
+        <img
+            src="https://i.postimg.cc/yWqRvydL/Chat-GPT-Image-Aug-31-2026-08-50-41-AM.png"
+            class="cta-logo"
+            alt="TourniX"
+        >
+
+        <h2>
+            Ready To <span>Play?</span>
+        </h2>
 
         <p>
-            Download TourniX now and enter the world of competitive gaming.
+            Download TourniX and enter the next level
+            of competitive gaming.
         </p>
 
-        <!-- PUT APK LINK HERE -->
-        <a href="#" class="download-btn">
-            ⬇ DOWNLOAD TOURnIX APK
+
+        <a
+            href="https://github.com/sahid654399-spec/TourniX/releases/download/v1.0/TourniX.Esports.apk"
+            class="primary-btn"
+        >
+            DOWNLOAD TOURnIX APK
+            <span>↓</span>
         </a>
 
     </div>
 
-</div>
+</section>
 
 
-<!-- ================= FAQ ================= -->
+<!-- =====================================================
+     FAQ
+===================================================== -->
 
 <section id="faq">
 
-    <div class="section-title">
-        <span>HELP CENTER</span>
-        <h2>FREQUENTLY ASKED QUESTIONS</h2>
+    <div class="section-head">
+
+        <div class="section-tag">
+            HELP CENTER
+        </div>
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
     </div>
 
-    <div class="faq">
+
+    <div class="faq-wrap">
+
 
         <div class="faq-item">
-            <div class="faq-question">
+
+            <button class="faq-question">
+
                 What is TourniX?
-                <span>+</span>
-            </div>
+
+                <span class="faq-plus">
+                    +
+                </span>
+
+            </button>
+
             <div class="faq-answer">
-                TourniX is a gaming tournament platform where players can join matches and compete.
+
+                <p>
+                    TourniX is a competitive gaming and
+                    esports tournament platform where players
+                    can participate in matches and compete.
+                </p>
+
             </div>
+
         </div>
 
+
         <div class="faq-item">
-            <div class="faq-question">
+
+            <button class="faq-question">
+
                 How do I join a match?
-                <span>+</span>
-            </div>
+
+                <span class="faq-plus">
+                    +
+                </span>
+
+            </button>
+
             <div class="faq-answer">
-                Download the TourniX APK, create your account and join available matches.
+
+                <p>
+                    Download the TourniX application and use
+                    the available tournament options inside
+                    the platform.
+                </p>
+
             </div>
+
         </div>
 
+
         <div class="faq-item">
-            <div class="faq-question">
-                Is TourniX free to download?
-                <span>+</span>
-            </div>
+
+            <button class="faq-question">
+
+                How do I download TourniX?
+
+                <span class="faq-plus">
+                    +
+                </span>
+
+            </button>
+
             <div class="faq-answer">
-                Yes, you can download the TourniX application directly from the download button.
+
+                <p>
+                    Simply click any Download APK button on
+                    this website to download the TourniX
+                    application.
+                </p>
+
             </div>
+
         </div>
+
 
     </div>
 
 </section>
 
 
-<!-- ================= FOOTER ================= -->
+<!-- =====================================================
+     FOOTER
+===================================================== -->
 
-<footer>
-    © 2026 <strong>TourniX</strong>. Play. Compete. Win.
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+
+            <img
+                src="https://i.postimg.cc/yWqRvydL/Chat-GPT-Image-Aug-31-2026-08-50-41-AM.png"
+                alt="TourniX"
+            >
+
+            <strong>
+                Tourni<span>X</span>
+            </strong>
+
+        </div>
+
+
+        <div class="footer-copy">
+
+            © 2026 TourniX. PLAY. COMPETE. WIN.
+
+        </div>
+
+    </div>
+
 </footer>
 
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
 
 <script>
 
-/* FAQ */
+/* =====================================================
+   PAGE LOADER
+===================================================== */
 
-document.querySelectorAll(".faq-item").forEach(item => {
+window.addEventListener("load",()=>{
 
-    item.querySelector(".faq-question").addEventListener("click", () => {
+    const loader=document.getElementById("loader");
 
-        document.querySelectorAll(".faq-item").forEach(other => {
+    setTimeout(()=>{
 
-            if(other !== item){
-                other.classList.remove("active");
+        loader.style.opacity="0";
+
+        setTimeout(()=>{
+
+            loader.style.display="none";
+
+        },600);
+
+    },500);
+
+});
+
+
+/* =====================================================
+   NAVBAR SCROLL
+===================================================== */
+
+const navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY>30){
+
+        navbar.classList.add("scrolled");
+
+    }else{
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+});
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+document.querySelectorAll(".faq-question").forEach(question=>{
+
+    question.addEventListener("click",()=>{
+
+        const current=
+            question.parentElement;
+
+        document.querySelectorAll(".faq-item")
+        .forEach(item=>{
+
+            if(item!==current){
+
+                item.classList.remove("active");
+
             }
 
         });
 
-        item.classList.toggle("active");
+        current.classList.toggle("active");
 
     });
 
 });
 
 
-/* NAVBAR SHADOW */
+/* =====================================================
+   SMOOTH REVEAL ANIMATION
+===================================================== */
 
-window.addEventListener("scroll", () => {
+const cards=document.querySelectorAll(
+    ".match-card,.feature-card,.stat"
+);
 
-    const nav = document.querySelector("nav");
+cards.forEach(card=>{
 
-    if(window.scrollY > 50){
-        nav.style.boxShadow = "0 10px 30px rgba(0,0,0,.5)";
-    }else{
-        nav.style.boxShadow = "none";
-    }
+    card.style.opacity="0";
+    card.style.transform="translateY(25px)";
 
 });
+
+const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.style.transition=
+                "opacity .6s ease, transform .6s ease";
+
+            entry.target.style.opacity="1";
+
+            entry.target.style.transform=
+                "translateY(0)";
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+},{
+    threshold:.12
+});
+
+cards.forEach(card=>observer.observe(card));
 
 </script>
 
